@@ -1,0 +1,10 @@
+https://github.com/Sofia506-create/meuprojeto.git
+
+Sofia506-create
+
+icssofialara007@gmail.com
+
+git config --global user.name "Sofia506-create"
+git config --global user.email "icssofialara007@gmail.com"
+
+git remote add origin https://github.com/Sofia506-create/meuprojeto.git

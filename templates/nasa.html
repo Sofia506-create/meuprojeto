@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>minha primeira api - SOFIA LRA -</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a1a;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        .header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #0b3d91;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            background: rgba(11, 61, 145, 0.15);
+            color: #fc3d21;
+            letter-spacing: 2px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #fc3d21, #0b3d91, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #8899bb;
+            font-size: 1rem;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .date-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .date-section label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8899bb;
+            margin-bottom: 12px;
+        }
+
+        .date-input-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .date-input-group input[type="date"] {
+            padding: 12px 20px;
+            border: 1px solid #1a2a5a;
+            border-radius: 12px;
+            background: rgba(11, 61, 145, 0.1);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .date-input-group input[type="date"]:focus {
+            border-color: #0b3d91;
+            box-shadow: 0 0 20px rgba(11, 61, 145, 0.3);
+        }
+
+        .date-input-group input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0b3d91, #1a5dc8);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(11, 61, 145, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-body {
+            padding: 40px;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: #0b3d91;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .card-explanation {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #ccd6ee;
+            font-weight: 300;
+        }
+
+        .card-explanation a {
+            color: #4d8aff;
+            text-decoration: none;
+        }
+
+        .card-explanation a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+            color: #667799;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            border-top-color: #fc3d21;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading p {
+            color: #8899bb;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.85rem;
+            color: #445577;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .footer strong {
+            color: #8899bb;
+            font-weight: 500;
+        }
+
+        .error-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #fc3d21;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .card-body {
+                padding: 24px;
+            }
+            .card-title {
+                font-size: 1.3rem;
+            }
+            .logo-circle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-circle">NASA</div>
+            <h1>minha primeira api - SOFIA LRA -</h1>
+        </div>
+        <p>Astronomy Picture of the Day</p>
+    </header>
+
+    <section class="date-section">
+        <label for="data_escolhida">Selecione uma data</label>
+        <div class="date-input-group">
+            <input type="date" id="data_escolhida" value="{{ data_atual }}">
+            <button class="btn" onclick="buscarPorData()">Buscar</button>
+        </div>
+    </section>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Buscando dados do universo...</p>
+    </div>
+
+    <div class="error-message" id="error">
+        <p>Nenhuma imagem disponível para esta data. Tente outra!</p>
+    </div>
+
+    <main class="main-content" id="content">
+        <div class="card">
+            {% if info.media_type == 'video' %}
+                <iframe class="card-video" src="{{ info.url }}" allowfullscreen></iframe>
+            {% else %}
+                <img class="card-image" src="{{ info.url }}" alt="{{ info.title }}">
+            {% endif %}
+            <div class="card-body">
+                <div class="card-date">{{ info.date }}</div>
+                <h2 class="card-title">{{ info.title }}</h2>
+                <div class="card-explanation">{{ info.explanation | safe }}</div>
+                {% if info.copyright %}
+                    <div class="copyright">Créditos: {{ info.copyright }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Dados fornecidos pela <strong>NASA API</strong> &mdash; APOD
+    </footer>
+
+    <script>
+        // Generate stars
+        (function() {
+            const container = document.getElementById('stars');
+            const count = 200;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(star);
+            }
+        })();
+
+        function buscarPorData() {
+            const data = document.getElementById('data_escolhida').value;
+            if (!data) return;
+
+            const loading = document.getElementById('loading');
+            const content = document.getElementById('content');
+            const error = document.getElementById('error');
+
+            loading.classList.add('active');
+            content.style.display = 'none';
+            error.classList.remove('active');
+
+            fetch('/api/apod?data=' + data)
+                .then(function(res) { return res.json(); })
+                .then(function(dados) {
+                    loading.classList.remove('active');
+                    content.style.display = 'block';
+                    error.classList.remove('active');
+
+                    if (dados.code || dados.msg) {
+                        error.classList.add('active');
+                        content.style.display = 'none';
+                        return;
+                    }
+
+                    document.querySelector('.card-date').textContent = dados.date || '';
+                    document.querySelector('.card-title').textContent = dados.title || '';
+
+                    var mediaHtml = '';
+                    if (dados.media_type === 'video') {
+                        mediaHtml = '<iframe class="card-video" src="' + (dados.url || '') + '" allowfullscreen></iframe>';
+                    } else {
+                        mediaHtml = '<img class="card-image" src="' + (dados.url || '') + '" alt="' + (dados.title || '') + '">';
+                    }
+                    var existingMedia = document.querySelector('.card-image, .card-video');
+                    if (existingMedia) {
+                        existingMedia.outerHTML = mediaHtml;
+                    } else {
+                        var card = document.querySelector('.card');
+                        card.insertAdjacentHTML('afterbegin', mediaHtml);
+                    }
+
+                    document.querySelector('.card-explanation').innerHTML = dados.explanation || '';
+
+                    var copyrightEl = document.querySelector('.copyright');
+                    if (dados.copyright) {
+                        if (copyrightEl) {
+                            copyrightEl.textContent = 'Créditos: ' + dados.copyright;
+                        } else {
+                            var newCopyright = document.createElement('div');
+                            newCopyright.className = 'copyright';
+                            newCopyright.textContent = 'Créditos: ' + dados.copyright;
+                            document.querySelector('.card-body').appendChild(newCopyright);
+                        }
+                    } else if (copyrightEl) {
+                        copyrightEl.remove();
+                    }
+
+                    window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
+                })
+                .catch(function() {
+                    loading.classList.remove('active');
+                    error.classList.add('active');
+                    content.style.display = 'none';
+                });
+        }
+
+        document.getElementById('data_escolhida').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') buscarPorData();
+        });
+    </script>
+</body>
+</html>
